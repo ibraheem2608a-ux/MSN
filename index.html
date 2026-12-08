@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA — Luxury Digital Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Top Luxury Announcement Bar -->
+    <div class="top-banner">
+        COMPLIMENTARY EXPRESS SHIPPING ON ORDERS OVER RS. 10,000 | AUTHENTICITY GUARANTEED
+    </div>
+
+    <!-- Navigation Header (5 Alag Pages) -->
+    <header class="navbar">
+        <div class="brand-logo" onclick="navigate('home')">
+            AURELIA<span>.</span>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+            <button class="nav-item active" onclick="navigate('home', this)">Home</button>
+            <button class="nav-item" onclick="navigate('shop', this)">Shop</button>
+            <button class="nav-item" onclick="navigate('collections', this)">Collections</button>
+            <button class="nav-item" onclick="navigate('track', this)">Track Order</button>
+            <button class="nav-item" onclick="navigate('help', this)">Help & Support</button>
+        </nav>
+
+        <div class="nav-icons">
+            <button class="icon-btn" onclick="openCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+            <button class="icon-btn mobile-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= PAGE 1: HOME ================= -->
+    <main id="page-home" class="page-view active">
+        <section class="hero-luxury">
+            <div class="hero-overlay"></div>
+            <div class="hero-text">
+                <span class="gold-tag">WINTER / EDITION 2026</span>
+                <h1>Crafted for Timeless Elegance</h1>
+                <p>Discover handcrafted timepieces, Italian leather goods, and signature fragrances delivered across Pakistan.</p>
+                <div class="hero-btns">
+                    <button class="btn-gold" onclick="navigate('shop')">Explore Boutique</button>
+                    <button class="btn-outline" onclick="navigate('collections')">View Collections</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Luxury Trust Pillars -->
+        <section class="pillars">
+            <div class="pillar-item">
+                <i class="fas fa-gem"></i>
+                <h4>100% Authentic</h4>
+                <p>Certified luxury craftsmanship with warranty card.</p>
+            </div>
+            <div class="pillar-item">
+                <i class="fas fa-shipping-fast"></i>
+                <h4>Insured Delivery</h4>
+                <p>48-hour express delivery in major cities.</p>
+            </div>
+            <div class="pillar-item">
+                <i class="fas fa-box-open"></i>
+                <h4>Luxury Packaging</h4>
+                <p>Delivered in signature matte-black gift boxes.</p>
+            </div>
+            <div class="pillar-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Cash on Delivery</h4>
+                <p>Pay securely at your doorstep upon inspection.</p>
+            </div>
+        </section>
+
+        <!-- Curated Showcase -->
+        <section class="container">
+            <div class="section-title-row">
+                <div>
+                    <span class="sub-label">CURATED SELECTION</span>
+                    <h2>Signature Pieces</h2>
+                </div>
+                <button class="text-link" onclick="navigate('shop')">View All Products &rarr;</button>
+            </div>
+            <p class="hint-text"><i class="fas fa-info-circle"></i> Kisi bhi product card par click kar ke uska poora page kholein.</p>
+            <div class="product-grid" id="homeGrid"></div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 2: SHOP ================= -->
+    <main id="page-shop" class="page-view">
+        <section class="container">
+            <div class="page-header-box">
+                <span class="sub-label">THE BOUTIQUE</span>
+                <h1>All Luxury Products</h1>
+                <div class="filter-bar">
+                    <input type="text" id="shopSearch" placeholder="Search watches, leather, perfumes..." onkeyup="renderShop()">
+                    <div class="cat-pills">
+                        <button class="pill active" onclick="setCategory('all', this)">All</button>
+                        <button class="pill" onclick="setCategory('watches', this)">Watches</button>
+                        <button class="pill" onclick="setCategory('leather', this)">Leather Goods</button>
+                        <button class="pill" onclick="setCategory('fragrance', this)">Fragrances</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-grid" id="shopGrid"></div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 3: COLLECTIONS ================= -->
+    <main id="page-collections" class="page-view">
+        <section class="container">
+            <div class="page-header-box">
+                <span class="sub-label">EXCLUSIVE SERIES</span>
+                <h1>Curated Collections</h1>
+            </div>
+            <div class="collections-grid">
+                <div class="col-card" onclick="openCollection('watches')">
+                    <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80" alt="Watches">
+                    <div class="col-info">
+                        <span>HOROLOGY</span>
+                        <h3>The Sovereign Watch Series</h3>
+                        <p>Automatic & sapphire crystal chronographs &rarr;</p>
+                    </div>
+                </div>
+                <div class="col-card" onclick="openCollection('leather')">
+                    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80" alt="Leather">
+                    <div class="col-info">
+                        <span>ARTISAN LEATHER</span>
+                        <h3>Milanese Carry Collection</h3>
+                        <p>Full-grain handcrafted bags & wallets &rarr;</p>
+                    </div>
+                </div>
+                <div class="col-card" onclick="openCollection('fragrance')">
+                    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80" alt="Fragrances">
+                    <div class="col-info">
+                        <span>PARFUMERIE</span>
+                        <h3>Oud & Amber Reserve</h3>
+                        <p>Long-lasting extrait de parfum &rarr;</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 4: TRACK ORDER ================= -->
+    <main id="page-track" class="page-view">
+        <section class="container narrow">
+            <div class="luxury-panel">
+                <span class="sub-label">CONCIERGE LOGISTICS</span>
+                <h2>Track Your Shipment</h2>
+                <p class="muted">Apna Order ID darj karein (Demo ID: <strong>AUR-90421</strong> ya checkout ke baad milne wali ID).</p>
+                <div class="track-input-group">
+                    <input type="text" id="trackInput" placeholder="e.g., AUR-90421">
+                    <button class="btn-gold" onclick="checkOrderStatus()">Track Parcel</button>
+                </div>
+                <div id="trackOutput" class="track-output"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 5: HELP & SUPPORT ================= -->
+    <main id="page-help" class="page-view">
+        <section class="container">
+            <div class="help-layout">
+                <div class="faq-box">
+                    <span class="sub-label">CLIENT CARE</span>
+                    <h2>Frequently Asked Questions</h2>
+                    
+                    <div class="accordion">
+                        <div class="acc-item">
+                            <button class="acc-header" onclick="toggleAcc(this)">
+                                <span>Kya tamam products original aur warranty ke sath hain?</span>
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <div class="acc-body">
+                                Ji haan, AURELIA ki har product 2-saal ki international warranty aur authenticity certificate ke sath signature box mein deliver ki jati hai.
+                            </div>
+                        </div>
+
+                        <div class="acc-item">
+                            <button class="acc-header" onclick="toggleAcc(this)">
+                                <span>Delivery mein kitna waqt lagta hai aur charges kya hain?</span>
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <div class="acc-body">
+                                Rs. 10,000 se upar ke tamam orders par delivery bilkul FREE hai. Karachi, Lahore, aur Islamabad mein 24-48 ghanton mein delivery hoti hai.
+                            </div>
+                        </div>
+
+                        <div class="acc-item">
+                            <button class="acc-header" onclick="toggleAcc(this)">
+                                <span>Exchange aur Return policy kya hai?</span>
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <div class="acc-body">
+                                Agar aap ko product pasand na aaye to aap 7 din ke andar bina kisi izafi charges ke exchange ya refund hasil kar sakte hain.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-box" onsubmit="sendSupportMsg(event)">
+                    <span class="sub-label">DIRECT MESSAGE</span>
+                    <h3>Contact Concierge</h3>
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="text" placeholder="Order ID (Optional)">
+                    <textarea rows="4" placeholder="How can we assist you?" required></textarea>
+                    <button type="submit" class="btn-gold full-btn">Send Inquiry</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 6: FULL PRODUCT DETAIL PAGE ================= -->
+    <main id="page-product-detail" class="page-view">
+        <section class="container">
+            <div class="breadcrumb-bar">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i> Wapas Jayein (Back)
+                </button>
+                <span id="breadcrumbText" class="breadcrumb-path">Shop / Product</span>
+            </div>
+
+            <!-- Mukammal Product Detail Content Yahan Load Hoga -->
+            <div id="fullProductContainer"></div>
+
+            <!-- Related Products Section -->
+            <div class="related-section">
+                <span class="sub-label">YOU MAY ALSO LIKE</span>
+                <h2 style="margin-bottom: 24px;">Related Luxury Pieces</h2>
+                <div class="product-grid" id="relatedProductsGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= SLIDE-OUT CART DRAWER ================= -->
+    <div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3>Your Shopping Bag</h3>
+            <button class="close-drawer" onclick="closeCart()">&times;</button>
+        </div>
+        <div class="drawer-body" id="cartBody"></div>
+        <div class="drawer-footer">
+            <div class="summary-line">
+                <span>Shipping</span>
+                <span id="shippingVal">Rs. 300</span>
+            </div>
+            <div class="summary-line total">
+                <span>Total</span>
+                <span id="totalVal">Rs. 0</span>
+            </div>
+            <button class="btn-gold full-btn" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <!-- ================= CHECKOUT MODAL ================= -->
+    <div class="modal-backdrop" id="checkoutModal" onclick="closeCheckout(event)">
+        <div class="checkout-card" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeCheckout()">&times;</button>
+            <span class="sub-label">EXPRESS CHECKOUT</span>
+            <h2>Shipping Details</h2>
+            <form onsubmit="confirmOrder(event)">
+                <input type="text" id="custName" placeholder="Full Name" required>
+                <input type="tel" id="custPhone" placeholder="Mobile Number (03xx-xxxxxxx)" required>
+                <input type="text" id="custCity" placeholder="City" required>
+                <textarea id="custAddress" rows="3" placeholder="Complete Delivery Address" required></textarea>
+                <div class="cod-tag"><i class="fas fa-check-circle"></i> Payment Method: Cash on Delivery (COD)</div>
+                <button type="submit" class="btn-gold full-btn">Confirm Luxury Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="luxury-footer">
+        <div class="footer-brand">AURELIA<span>.</span></div>
+        <div class="footer-nav">
+            <span onclick="navigate('home')">Home</span>
+            <span onclick="navigate('shop')">Shop</span>
+            <span onclick="navigate('collections')">Collections</span>
+            <span onclick="navigate('track')">Track Order</span>
+            <span onclick="navigate('help')">Help & Support</span>
+        </div>
+        <p>&copy; 2026 AURELIA Luxury Retail Pakistan. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
