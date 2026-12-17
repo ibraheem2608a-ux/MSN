@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BREW & CO. - Artisan Coffee Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">☕ BREW & CO.</div>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#reserve">Reserve</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="cart-btn" id="openCartBtn">
+                🛒 Cart <span id="cartCount">0</span>
+            </button>
+            <div class="menu-toggle" id="menuToggle">☰</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Crafted Coffee,<br>Warm Moments.</h1>
+            <p>Freshly roasted beans, handcrafted espresso, aur taaza bakery items — har ghoont mein sukoon.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">Explore Menu</a>
+                <a href="#reserve" class="btn-outline">Book a Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section">
+        <h2 class="section-title">Hamara Menu</h2>
+        
+        <!-- Filter Buttons -->
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+            <button class="filter-btn" onclick="filterMenu('espresso', this)">Espresso</button>
+            <button class="filter-btn" onclick="filterMenu('cold', this)">Cold Brew</button>
+            <button class="filter-btn" onclick="filterMenu('bakery', this)">Bakery</button>
+        </div>
+
+        <!-- Menu Items Grid -->
+        <div class="menu-grid" id="menuGrid">
+            <!-- JS se items load honge -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section bg-warm">
+        <div class="about-box">
+            <h2 class="section-title">Our Story</h2>
+            <p>BREW & CO. mein hum sirf coffee nahi banate, balkay ek aisa mahaul dete hain jahan aap apni thakan bhool kar doston ke sath waqt guzaar sakein. Hamare beans ethiopia aur colombia ke behtareen farms se laaye jaate hain aur rozana fresh roast kiye jaate hain.</p>
+        </div>
+    </section>
+
+    <!-- Table Reservation Section -->
+    <section id="reserve" class="section">
+        <h2 class="section-title">Table Reserve Karein</h2>
+        <form id="reserveForm" class="reserve-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="guestName">Aapka Naam</label>
+                    <input type="text" id="guestName" placeholder="e.g. Saad Ahmed" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Logon ki Tadaad</label>
+                    <select id="guests" required>
+                        <option value="1">1 Person</option>
+                        <option value="2" selected>2 People</option>
+                        <option value="4">4 People</option>
+                        <option value="6">6+ People</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="resDate">Date</label>
+                    <input type="date" id="resDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="resTime">Time</label>
+                    <input type="time" id="resTime" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary full-width">Confirm Reservation</button>
+        </form>
+        <div id="reserveMsg" class="toast-msg hidden"></div>
+    </section>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="cart-overlay hidden" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-btn" id="closeCartBtn">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Aapka cart khali hai.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="subtotal-row">
+                <span>Subtotal:</span>
+                <strong id="cartSubtotal">Rs. 0</strong>
+            </div>
+            <button class="btn-primary full-width" onclick="checkout()">Checkout Now</button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 BREW & CO. Artisan Coffee. Crafted with ☕ & ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
